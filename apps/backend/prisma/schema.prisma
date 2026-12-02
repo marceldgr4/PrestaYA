@@ -17,10 +17,10 @@ enum UserRole {
 }
 
 enum AccountStatus {
-  ACTIVE
-  SUSPENDED
-  BLOCKED
-  PENDING_VERIFICATION
+  VERIFICACION_PENDIENTE
+  ACTIVO
+  SUSPENDIDO
+  BLOQUEADO
 }
 
 enum DocumentType {
@@ -47,7 +47,7 @@ model User {
   phone                String        @unique @db.VarChar(20)
   passwordHash         String        @map("password_hash") @db.Text
   role                 UserRole      @default(USUARIO)
-  accountStatus        AccountStatus @default(PENDING_VERIFICATION) @map("account_status")
+  accountStatus        AccountStatus @default(VERIFICACION_PENDIENTE) @map("account_status")
   mfaSecretEncrypted   String?       @map("mfa_secret_encrypted") @db.Text
   mfaEnabled           Boolean       @default(false) @map("mfa_enabled")
   createdAt            DateTime      @default(now()) @map("created_at") @db.Timestamptz
