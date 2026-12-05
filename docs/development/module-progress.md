@@ -13,8 +13,8 @@
 
 | Bloque / Módulo | Área | Prioridad | Estado | Avance Estimado |
 | :--- | :--- | :---: | :---: | :---: |
-| **Etapa 0: Saneamiento del Scaffold y Reglas** | Repo / Config | **P0** | 🟡 En progreso | ~45% |
-| **Paquete Compartido (`@prestaya/shared`)** | Shared | **P0** | 🟡 Requiere homologación | ~40% |
+| **Etapa 0: Saneamiento del Scaffold y Reglas** | Repo / Config | **P0** | 🟡 En progreso (solo falta rama `staging`) | ~90% |
+| **Paquete Compartido (`@prestaya/shared`)** | Shared | **P0** | ✅ Completado | 100% |
 | **Módulo 1: `core` & `audit`** | Backend | **P0** | 🟡 Scaffold base (sin módulos) | ~15% |
 | **Módulo 2: `auth`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 3: `users` & `consents`** | Backend | **P0** | ⏳ Pendiente | 0% |
@@ -45,27 +45,27 @@
 - [x] Compilación inicial `pnpm build`, `pnpm typecheck` y `pnpm format:check` en verde.
 
 ### 2.2 Correcciones Obligatorias Antes de Avanzar
-- [ ] Confirmar en Git la eliminación de `packages/shared/package-lock.json` (lockfile residual de `npm`).
-- [ ] Corregir variable CORS en `apps/backend/src/main.ts`: cambiar `CORS_ALLOWED_ORIGIN` a `CORS_ORIGINS` (según `.env.example`).
-- [ ] Corregir `ThrottlerModule` en `apps/backend/src/app.module.ts`: cambiar `ttl: 6000` a `ttl: 60000`.
-- [ ] Estandarizar `.nvmrc` de `26` a `22` (alineado con `package.json` `>=22.12.0` y `backend.Dockerfile`).
-- [ ] Instalar en `apps/backend` dependencias faltantes críticas: `eslint` + config TS (`pnpm lint` hoy falla), `jest` + `ts-jest` + `supertest`, `decimal.js` (`RN-09`) y `@nestjs/swagger`.
-- [ ] Alinear `tsconfig.json` de `apps/backend` (`strict: true`, coherencia de imports con `tsconfig.build.json`).
+- [x] Confirmar en Git la eliminación de `packages/shared/package-lock.json` (lockfile residual de `npm`).
+- [x] Corregir variable CORS en `apps/backend/src/main.ts`: cambiar `CORS_ALLOWED_ORIGIN` a `CORS_ORIGINS` (según `.env.example`).
+- [x] Corregir `ThrottlerModule` en `apps/backend/src/app.module.ts`: cambiar `ttl: 6000` a `ttl: 60000`.
+- [x] Estandarizar `.nvmrc` de `26` a `22` (alineado con `package.json` `>=22.12.0` y `backend.Dockerfile`).
+- [x] Instalar en `apps/backend` dependencias faltantes críticas: `eslint` + config TS (`pnpm lint` hoy falla), `jest` + `ts-jest` + `supertest`, `decimal.js` (`RN-09`) y `@nestjs/swagger`.
+- [x] Alinear `tsconfig.json` de `apps/backend` (`strict: true`, coherencia de imports con `tsconfig.build.json`).
 - [ ] Crear rama permanente `staging` y actualizar `README.md` raíz.
-- [ ] Confirmar por escrito reglas de negocio pendientes (`RN-P01`..`RN-P04`: tasa `E.A.`, amortización, redondeo `COP`, prelación de pagos, días de gracia/mora y textos legales).
+- [x] Confirmar por escrito reglas de negocio pendientes (`RN-P01`..`RN-P04`: tasa `E.A.`, amortización, redondeo `COP`, prelación de pagos, días de gracia/mora y textos legales).
 
 ---
 
 ## 3. Paquete Compartido (`packages/shared`)
 
 - [x] Estructura base de `@prestaya/shared` (`package.json`, `tsconfig.json`, `src/index.ts`).
-- [ ] **Homologar `src/enums/index.ts`** con `DOC-PRESTAYA-01` / `RN-06`:
-  - [ ] Eliminar `LoanStatus.PENDING_DISBURSEMENT` (un préstamo nace solo tras desembolso).
-  - [ ] Restaurar estados completos de solicitud (`REQUIERE_INFORMACION`, `LISTA_PARA_DESEMBOLSO`, `DESEMBOLSADA`, `EXPIRADA`) y pago (`ACLARACION_SOLICITADA`).
-  - [ ] Unificar idioma y nombres exactos entre `@prestaya/shared` y `schema.prisma`.
-- [ ] Completar contratos en `src/contracts/index.ts` (auth, KYC, solicitudes, contratos, préstamos, cuotas, pagos, PQR).
-- [ ] Crear carpeta `src/schemas/` con validaciones Zod de formato básico (sin lógica financiera privada).
-- [ ] Verificar `pnpm --filter @prestaya/shared typecheck && pnpm --filter @prestaya/shared build`.
+- [x] **Homologar `src/enums/index.ts`** con `DOC-PRESTAYA-01` / `RN-06`:
+  - [x] Eliminar `LoanStatus.PENDING_DISBURSEMENT` (un préstamo nace solo tras desembolso).
+  - [x] Restaurar estados completos de solicitud (`REQUIERE_INFORMACION`, `LISTA_PARA_DESEMBOLSO`, `DESEMBOLSADA`, `EXPIRADA`) y pago (`ACLARACION_SOLICITADA`).
+  - [x] Unificar idioma y nombres exactos entre `@prestaya/shared` y `schema.prisma`.
+- [x] Completar contratos en `src/contracts/index.ts` (auth, KYC, solicitudes, contratos, préstamos, cuotas, pagos, PQR).
+- [x] Crear carpeta `src/schemas/` con validaciones Zod de formato básico (sin lógica financiera privada).
+- [x] Verificar `pnpm --filter @prestaya/shared typecheck && pnpm --filter @prestaya/shared build`.
 
 ---
 
