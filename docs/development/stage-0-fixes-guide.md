@@ -161,10 +161,10 @@ El requerimiento `RNF-11` exige `TypeScript` en modo estricto (`strict: true`). 
 ```bash
 # Dependencias de producción para @prestaya/backend
 # Nota: @nestjs/swagger@^7.4.2 es la versión compatible con NestJS 10
-pnpm --filter @prestaya/backend add decimal.js @nestjs/swagger@^7.4.2
+pnpm --filters @prestaya/backend add decimal.js @nestjs/swagger@^7.4.2
 
 # Dependencias de desarrollo (Linter + Pruebas) para @prestaya/backend
-pnpm --filter @prestaya/backend add -D \
+pnpm --filters @prestaya/backend add -D \
   eslint @eslint/js typescript-eslint eslint-config-prettier \
   jest ts-jest @types/jest supertest @types/supertest
 ```
@@ -713,7 +713,7 @@ pnpm lint
 pnpm build
 
 # 2. Validar esquema Prisma (sin ejecutar migración aún)
-pnpm --filter @prestaya/backend exec prisma validate
+pnpm --filters @prestaya/backend exec prisma validate
 
 # 3. Revisar estado Git antes de commitear (verifica que no haya .env en staging)
 git status

@@ -15,7 +15,7 @@
 | :--- | :--- | :---: | :---: | :---: |
 | **Etapa 0: Saneamiento del Scaffold y Reglas** | Repo / Config | **P0** | 🟡 En progreso (solo falta rama `staging`) | ~90% |
 | **Paquete Compartido (`@prestaya/shared`)** | Shared | **P0** | ✅ Completado | 100% |
-| **Módulo 1: `core` & `audit`** | Backend | **P0** | 🟡 Scaffold base (sin módulos) | ~15% |
+| **Módulo 1: `core` & `audit`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 2: `auth`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 3: `users` & `consents`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 4: `documents`** | Backend | **P0** | ⏳ Pendiente | 0% |
@@ -72,16 +72,17 @@
 ## 4. Módulos del Backend (`apps/backend`)
 
 ### Módulo 1: `core` & `audit` *(Prioridad P0 — Base)*
+> **Guía de implementación paso a paso:** [`module-1-core-audit-guide.md`](./module-1-core-audit-guide.md)
 - [x] Archivos iniciales `src/app.module.ts`, `src/main.ts` y `prisma/schema.prisma` (4 modelos base).
-- [ ] Validación estricta de variables de entorno al arranque con Zod (`src/config/env.schema.ts`).
-- [ ] `PrismaModule` y `PrismaService` (`src/core/prisma/`).
-- [ ] `HealthModule` y `GET /api/v1/health` verificando conectividad PostgreSQL/Redis (`src/core/health/`).
-- [ ] `CorrelationIdMiddleware` y `GlobalHttpExceptionFilter` alineado con `ApiErrorResponse`.
-- [ ] `AuditModule` y `AuditService` (*append-only* sin exponer PII ni secretos).
-- [ ] Configuración Swagger/OpenAPI en `/api/v1/docs`.
-- [ ] `prisma/seed.ts` seguro (sin tasas de producción activas por defecto ni hashes ficticios) y script `"prisma": { "seed": ... }`.
-- [ ] Primera migración versionada (`prisma migrate dev --name init_phase_1`) con restricciones SQL `CHECK`.
-- [ ] Pruebas unitarias e integración del módulo (`Health`, `AuditService`).
+- [x] Validación estricta de variables de entorno al arranque con Zod (`src/config/env.schema.ts`).
+- [x] `PrismaModule` y `PrismaService` (`src/core/prisma/`).
+- [x] `HealthModule` y `GET /api/v1/health` verificando conectividad PostgreSQL/Redis (`src/core/health/`).
+- [x] `CorrelationIdMiddleware` y `GlobalHttpExceptionFilter` alineado con `ApiErrorResponse`.
+- [x] `AuditModule` y `AuditService` (*append-only* sin exponer PII ni secretos).
+- [x] Configuración Swagger/OpenAPI en `/api/v1/docs`.
+- [x] `prisma/seed.ts` seguro (sin tasas de producción activas por defecto ni hashes ficticios) y script `"prisma": { "seed": ... }`.
+- [x] Primera migración versionada (`prisma migrate dev --name init_phase_1`) con restricciones SQL `CHECK`.
+- [x] Pruebas unitarias e integración del módulo (`Health`, `AuditService`).
 
 ### Módulo 2: `auth` *(Prioridad P0 — `RF-001`, `RNF-05`)*
 - [ ] Registro de usuario (`USUARIO`) con hash `Argon2id` o `bcrypt` (`cost >= 12`), sin permitir envío de `role` desde el cliente.

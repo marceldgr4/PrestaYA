@@ -108,6 +108,7 @@ model RatePolicy {
   createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz
 
   approvedBy            User?            @relation("ApprovedPolicies", fields: [approvedById], references: [id])
+  @@index([frequency, isEnabledForProduction, effectiveFrom, effectiveTo], map: "idx_rate_policies_active")
 
   @@map("rate_policies")
 }
@@ -133,5 +134,7 @@ model AuditLog {
   actor         User?     @relation("UserAuditLogs", fields: [actorId], references: [id])
 
   @@index([entityType, entityId, occurredAt(sort: Desc)], map: "idx_audit_logs_entity_time")
+  @@index([correlationId], map: "idx_audit_logs_correlation_id")
+  @@index([actorId, occurredAt(sort: Desc)], map: "idx_audit_logs_actor_time")
   @@map("audit_logs")
 }

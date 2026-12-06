@@ -34,6 +34,7 @@ Todos los documentos originales previos a esta reorganización se conservan inta
 | **9** | [`development/migration-strategy.md`](./development/migration-strategy.md) | Plan de transición por etapas para sanear los defectos detectados en el scaffold actual, homologar `packages/shared` + Prisma y construir los módulos de Backend, Web y Móvil sin perder avances. | Tech Lead, Full Stack, DevOps |
 | **10** | [`development/module-progress.md`](./development/module-progress.md) | Tablero y checklist detallado módulo por módulo (Etapa 0, `@prestaya/shared`, Módulos 1–11 del Backend, Web, Móvil y CI/CD) para llevar control real del desarrollo. | Todo el equipo técnico |
 | **11** | [`development/stage-0-fixes-guide.md`](./development/stage-0-fixes-guide.md) | Guía práctica paso a paso con código exacto para aplicar las correcciones obligatorias de Etapa 0 y homologar `packages/shared` (`enums`, `schemas`, `contracts`). | Desarrollador Full Stack |
+| **12** | [`development/module-1-core-audit-guide.md`](./development/module-1-core-audit-guide.md) | Guía completa con código, migración `CHECK` SQL, `seed.ts` seguro y pruebas unitarias/integración para completar el Módulo 1 (`core` & `audit`) al 100%. | Desarrollador Full Stack |
 
 ---
 

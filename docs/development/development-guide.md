@@ -87,13 +87,13 @@ pnpm typecheck
 pnpm format:check
 
 # Ejecutar Backend API en desarrollo (http://localhost:3000/api/v1)
-pnpm --filter @prestaya/backend start:dev
+pnpm --filters @prestaya/backend start:dev
 
 # Ejecutar Frontend Web en desarrollo (cuando se inicialice apps/web, http://localhost:5173)
-pnpm --filter @prestaya/web dev
+pnpm --filters @prestaya/web dev
 
 # Ejecutar App Móvil Expo (cuando se inicialice apps/mobile)
-pnpm --filter @prestaya/mobile start
+pnpm --filters @prestaya/mobile start
 ```
 
 ---
