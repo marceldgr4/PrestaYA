@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 
-ARG NODE_VERSION=22.22-alpine
+ARG NODE_VERSION=22-alpine
 FROM node:${NODE_VERSION} AS base
 ENV PNPM_HOME=/pnpm \
     PATH=/pnpm:$PATH \
@@ -14,19 +14,19 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY packages/shared/package.json packages/shared/
 COPY apps/backend/package.json apps/backend/
 RUN --mount=type=cache,id=pnpm-store,target=/pnpm/store \
-    pnpm install --frozen-lockfile --filter @prestaya/backend...
+    pnpm install --frozen-lockfile --filters @prestaya/backend...
 
 # Build: compila shared, genera el cliente Prisma y compila el backend
 FROM deps AS build
 COPY packages/shared packages/shared
 COPY apps/backend apps/backend
-RUN pnpm --filter @prestaya/shared build \
- && pnpm --filter @prestaya/backend exec prisma generate \
- && pnpm --filter @prestaya/backend build
+RUN pnpm --filters @prestaya/shared build \
+ && pnpm --filters @prestaya/backend exec prisma generate \
+ && pnpm --filters @prestaya/backend build
 
 # Solo dependencias de producción del backend
 FROM build AS prod-deps
-RUN pnpm --filter @prestaya/backend deploy --prod /out
+RUN pnpm --filters @prestaya/backend deploy --prod /out
 
 # Runtime mínimo y no root
 FROM node:${NODE_VERSION} AS runtime
