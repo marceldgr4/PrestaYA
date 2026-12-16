@@ -36,11 +36,45 @@ enum PaymentFrequency {
   QUINCENAL
   MENSUAL
 }
+enum OtpPurpose{
+  ACCOUNT_VERIFICATION
+  PASSWORD_RESET
+}
 
 // -------------------------------------------------------------
 // MODELO: USUARIOS Y AUTENTICACIÓN
 // -------------------------------------------------------------
+model UserSession {
+  id               String    @id @default(uuid()) @db.Uuid
+  userId           String    @map("user_id") @db.Uuid
+  refreshTokenHash String    @unique @map("refresh_token_hash") @db.VarChar(64)
+  userAgent        String?   @map("user_agent") @db.Text
+  ipAddress        String?   @map("ip_address") @db.VarChar(45)
+  expiresAt        DateTime  @map("expires_at") @db.Timestamptz
+  revokedAt        DateTime? @map("revoked_at") @db.Timestamptz
+  createdAt        DateTime  @default(now()) @map("created_at") @db.Timestamptz
 
+  user             User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId], map: "idx_user_sessions_user_id")
+  @@map("user_sessions")
+}
+
+model OtpCode {
+  id         String     @id @default(uuid()) @db.Uuid
+  userId     String     @map("user_id") @db.Uuid
+  purpose    OtpPurpose
+  codeHash   String     @map("code_hash") @db.VarChar(64)
+  attempts   Int        @default(0)
+  expiresAt  DateTime   @map("expires_at") @db.Timestamptz
+  consumedAt DateTime?  @map("consumed_at") @db.Timestamptz
+  createdAt  DateTime   @default(now()) @map("created_at") @db.Timestamptz
+
+  user       User       @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, purpose], map: "idx_otp_codes_user_purpose")
+  @@map("otp_codes")
+}
 model User {
   id                   String        @id @default(uuid()) @db.Uuid
   email                String        @unique @db.VarChar(255)
@@ -56,6 +90,9 @@ model User {
   profile              UserProfile?
   auditLogs            AuditLog[]    @relation("UserAuditLogs")
   approvedRatePolicies RatePolicy[]  @relation("ApprovedPolicies")
+
+  sessions              UserSession[]
+  otpCodes              OtpCode[]
 
   @@map("users")
 }
