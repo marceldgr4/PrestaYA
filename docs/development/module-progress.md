@@ -16,7 +16,7 @@
 | **Etapa 0: Saneamiento del Scaffold y Reglas** | Repo / Config | **P0** | 🟡 En progreso (solo falta rama `staging`) | ~90% |
 | **Paquete Compartido (`@prestaya/shared`)** | Shared | **P0** | ✅ Completado | 100% |
 | **Módulo 1: `core` & `audit`** | Backend | **P0** | ✅ Completado | 100% |
-| **Módulo 2: `auth`** | Backend | **P0** | ⏳ Pendiente | 0% |
+| **Módulo 2: `auth`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 3: `users` & `consents`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 4: `documents`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ⏳ Pendiente | 0% |
@@ -85,14 +85,14 @@
 - [x] Pruebas unitarias e integración del módulo (`Health`, `AuditService`).
 
 ### Módulo 2: `auth` *(Prioridad P0 — `RF-001`, `RNF-05`)*
-- [ ] Registro de usuario (`USUARIO`) con hash `Argon2id` o `bcrypt` (`cost >= 12`), sin permitir envío de `role` desde el cliente.
-- [ ] Verificación de cuenta mediante código OTP (correo/teléfono).
-- [ ] Modelo `user_sessions` en Prisma para `Refresh Tokens` rotativos con hash y revocación por sesión/usuario.
-- [ ] Login, renovación (`/refresh`), cierre de sesión y recuperación de contraseña.
-- [ ] MFA obligatorio (TOTP) para cuentas `ADMINISTRADOR`.
-- [ ] Guards y decoradores: `JwtAuthGuard`, `RolesGuard`, `OwnershipGuard` (anti-IDOR), `MfaGuard`.
-- [ ] Rate limiting específico en endpoints sensibles (`/login`, `/otp`, `/forgot-password`).
-- [ ] Pruebas de seguridad negativas (escalamiento de privilegios, token expirado/revocado, acceso sin MFA).
+- [x] Registro de usuario (`USUARIO`, `ADMINISTRADOR`, `EMPLEADO`, `FINANCIERO`) con hash `Argon2id` o `bcrypt` (`cost >= 12`), sin permitir envío de `role` desde el cliente.
+- [x] Verificación de cuenta mediante código OTP (correo/teléfono).
+- [x] Modelo `user_sessions` en Prisma para `Refresh Tokens` rotativos con hash y revocación por sesión/usuario.
+- [x] Login, renovación (`/refresh`), cierre de sesión y recuperación de contraseña.
+- [x] MFA obligatorio (TOTP) para cuentas `ADMINISTRADOR`.
+- [x] Guards y decoradores: `JwtAuthGuard`, `RolesGuard`, `OwnershipGuard` (anti-IDOR), `MfaGuard`.
+- [x] Rate limiting específico en endpoints sensibles (`/login`, `/otp`, `/forgot-password`).
+- [x] Pruebas de seguridad negativas (escalamiento de privilegios, token expirado/revocado, acceso sin MFA).
 
 ### Módulo 3: `users` & `consents` *(Prioridad P0 — `RF-002`, `RF-004`, `RF-005`)*
 - [ ] Utilidad criptográfica PII (`AES-256-GCM` para cifrado en reposo + `HMAC-SHA256` para unicidad).
