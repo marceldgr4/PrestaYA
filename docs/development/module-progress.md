@@ -17,7 +17,7 @@
 | **Paquete Compartido (`@prestaya/shared`)** | Shared | **P0** | ✅ Completado | 100% |
 | **Módulo 1: `core` & `audit`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 2: `auth`** | Backend | **P0** | ✅ Completado | 100% |
-| **Módulo 3: `users` & `consents`** | Backend | **P0** | ⏳ Pendiente | 0% |
+| **Módulo 3: `users` & `consents`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 4: `documents`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 6: `applications`** | Backend | **P1** | ⏳ Pendiente | 0% |
@@ -95,12 +95,12 @@
 - [x] Pruebas de seguridad negativas (escalamiento de privilegios, token expirado/revocado, acceso sin MFA).
 
 ### Módulo 3: `users` & `consents` *(Prioridad P0 — `RF-002`, `RF-004`, `RF-005`)*
-- [ ] Utilidad criptográfica PII (`AES-256-GCM` para cifrado en reposo + `HMAC-SHA256` para unicidad).
-- [ ] Endpoints de perfil KYC (`GET/PUT /api/v1/users/me/profile`) con enmascaramiento de documento en respuestas.
-- [ ] Gestión de destinos de desembolso (`payout_destinations`: cuenta bancaria, llave, Nequi, Daviplata) con validación de titularidad.
-- [ ] Gestión de consentimientos legales versionados (`consents`: privacidad, tratamiento Ley 1581/2012, términos) con registro de IP, timestamp y user-agent.
-- [ ] Validación de completitud KYC + consentimientos como precondición de solicitudes.
-- [ ] Pruebas unitarias e integración (unicidad de documento por hash, bloqueo por consentimiento faltante).
+- [x] Utilidad criptográfica PII (`AES-256-GCM` para cifrado en reposo + `HMAC-SHA256` para unicidad).
+- [x] Endpoints de perfil KYC (`GET/PUT /api/v1/users/me/profile`) con enmascaramiento de documento en respuestas.
+- [x] Gestión de destinos de desembolso (`payout_destinations`: cuenta bancaria, llave, Nequi, Daviplata) con validación de titularidad.
+- [x] Gestión de consentimientos legales versionados (`consents`: privacidad, tratamiento Ley 1581/2012, términos) con registro de IP, timestamp y user-agent.
+- [x] Validación de completitud KYC + consentimientos como precondición de solicitudes.
+- [x] Pruebas unitarias e integración (unicidad de documento por hash, bloqueo por consentimiento faltante).
 
 ### Módulo 4: `documents` *(Prioridad P0 — `RF-003`, `RN-10`)*
 - [ ] Adaptador S3 privado (`S3StorageAdapter`) compatible con MinIO local y Cloudflare R2 / AWS S3.
