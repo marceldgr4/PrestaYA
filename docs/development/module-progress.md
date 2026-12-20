@@ -18,7 +18,7 @@
 | **Módulo 1: `core` & `audit`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 2: `auth`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 3: `users` & `consents`** | Backend | **P0** | ✅ Completado | 100% |
-| **Módulo 4: `documents`** | Backend | **P0** | ⏳ Pendiente | 0% |
+| **Módulo 4: `documents`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ⏳ Pendiente | 0% |
 | **Módulo 6: `applications`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 7: `contracts`** | Backend | **P1** | ⏳ Pendiente | 0% |

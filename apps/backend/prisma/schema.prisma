@@ -36,24 +36,39 @@ enum PaymentFrequency {
   QUINCENAL
   MENSUAL
 }
+// Módulo 2: auth (propósito de códigos OTP)
 enum OtpPurpose{
   ACCOUNT_VERIFICATION
   PASSWORD_RESET
 }
+// Módulo 3: users & consents (destinos de desembolso)
 enum PayoutDestinationType{
   CUENTA_BANCARIA
   NEQUI
   DAVIPLATA
   LLAVE_BRE_B
 }
+// Módulo 3: users & consents (consentimientos legales Ley 1581/2012)
 enum ConsentType{
   PRIVACY_POLICY
   DATA_TREATMENT_LEY_1581
   TERMS_AND_CONDITIONS
 }
 
+// Módulo 4: documents (soportes KYC)
+enum KycDocumentType{
+  ID_FRONT
+  ID_BACK
+  UTILITY_BILL
+}
+// Módulo 4: documents (estado de revisión administrativa)
+enum DocumentReviewStatus{
+  PENDIENTE
+  APROVADO
+  RECHAZADO
+}
 // -------------------------------------------------------------
-// MODELO: USUARIOS Y AUTENTICACIÓN
+// MÓDULO 2 (auth): SESIONES Y CÓDIGOS OTP
 // -------------------------------------------------------------
 model UserSession {
   id               String    @id @default(uuid()) @db.Uuid
@@ -107,6 +122,7 @@ model User {
 
   payoutDestinations PayoutDestination[]
   consents           Consent[]
+  kycDocuments        KycDocument[]
 
   @@map("users")
 }
@@ -190,6 +206,9 @@ model AuditLog {
   @@map("audit_logs")
 }
 
+// -------------------------------------------------------------
+// MÓDULO 3 (users & consents): DESTINOS DE DESEMBOLSO
+// -------------------------------------------------------------
 model PayoutDestination {
   id                         String                @id @default(uuid()) @db.Uuid
   userId                     String                @map("user_id") @db.Uuid
@@ -207,6 +226,9 @@ model PayoutDestination {
   @@map("payout_destinations")
 }
 
+// -------------------------------------------------------------
+// MÓDULO 3 (users & consents): CONSENTIMIENTOS LEGALES
+// -------------------------------------------------------------
 model Consent {
   id          String      @id @default(uuid()) @db.Uuid
   userId      String      @map("user_id") @db.Uuid
@@ -220,4 +242,27 @@ model Consent {
 
   @@unique([userId, type, version], map: "uq_user_consent_version")
   @@map("consents")
+}
+
+// -------------------------------------------------------------
+// MÓDULO 4 (documents):CARGA DOCUEMNTACION SEGURA
+// --------------------------------------------------------------
+model KycDocument {
+  id              String               @id @default(uuid()) @db.Uuid
+  userId          String               @map("user_id") @db.Uuid
+  type            KycDocumentType
+  storageKey      String               @unique @map("storage_key") @db.Text
+  mimeType        String               @map("mime_type") @db.VarChar(100)
+  sizeBytes       Int                  @map("size_bytes")
+  sha256Hash      String               @map("sha256_hash") @db.VarChar(64)
+  reviewStatus    DocumentReviewStatus @default(PENDIENTE) @map("review_status")
+  rejectionReason String?              @map("rejection_reason") @db.Text
+  reviewedBy      String?              @map("reviewed_by") @db.Uuid
+  reviewedAt      DateTime?            @map("reviewed_at") @db.Timestamptz
+  createdAt       DateTime             @default(now()) @map("created_at") @db.Timestamptz
+
+  user            User                 @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, type], map: "idx_kyc_documents_user_type")
+  @@map("kyc_documents")
 }
