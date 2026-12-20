@@ -19,7 +19,7 @@
 | **Módulo 2: `auth`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 3: `users` & `consents`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 4: `documents`** | Backend | **P0** | ✅ Completado | 100% |
-| **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ⏳ Pendiente | 0% |
+| **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 6: `applications`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 7: `contracts`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 8: `loans` & `disbursements`** | Backend | **P1** | ⏳ Pendiente | 0% |
@@ -103,12 +103,12 @@
 - [x] Pruebas unitarias e integración (unicidad de documento por hash, bloqueo por consentimiento faltante).
 
 ### Módulo 4: `documents` *(Prioridad P0 — `RF-003`, `RN-10`)*
-- [ ] Adaptador S3 privado (`S3StorageAdapter`) compatible con MinIO local y Cloudflare R2 / AWS S3.
-- [ ] Validación estricta de archivos: extensión, *magic bytes* (MIME real), límite de tamaño y cálculo `SHA-256`.
-- [ ] Integración de escaneo antimalware (puerto `AntivirusScanner` + worker/adaptador).
-- [ ] Carga de soportes KYC (`ID_FRONT`, `ID_BACK`, `UTILITY_BILL`) y flujo de revisión administrativa (`APPROVED`/`REJECTED`).
-- [ ] Generación de URLs prefirmadas temporales (`5–15 min`) con auditoría obligatoria por cada descarga admin.
-- [ ] Pruebas de seguridad (rechazo de ejecutables disfrazados, anti-IDOR en descarga).
+- [x] Adaptador S3 privado (`S3StorageAdapter`) compatible con MinIO local y Cloudflare R2 / AWS S3.
+- [x] Validación estricta de archivos: extensión, *magic bytes* (MIME real), límite de tamaño y cálculo `SHA-256`.
+- [x] Integración de escaneo antimalware (puerto `AntivirusScanner` + worker/adaptador).
+- [x] Carga de soportes KYC (`ID_FRONT`, `ID_BACK`, `UTILITY_BILL`) y flujo de revisión administrativa (`APPROVED`/`REJECTED`).
+- [x] Generación de URLs prefirmadas temporales (`5–15 min`) con auditoría obligatoria por cada descarga admin.
+- [x] Pruebas de seguridad (rechazo de ejecutables disfrazados, anti-IDOR en descarga).
 
 ### Módulo 5: `rates` & `simulator` *(Prioridad P0 — `RF-006`, `RF-007`, `RN-03`, `RN-04`, `RN-09`)*
 - [ ] Modelo `LoanQuote` (`loan_quotes`) en Prisma y migración con `CHECK` de tasas y montos.

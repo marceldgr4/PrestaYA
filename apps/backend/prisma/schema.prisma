@@ -175,6 +175,7 @@ model RatePolicy {
   createdAt             DateTime         @default(now()) @map("created_at") @db.Timestamptz
 
   approvedBy            User?            @relation("ApprovedPolicies", fields: [approvedById], references: [id])
+  quotes               LoanQuote[]
   @@index([frequency, isEnabledForProduction, effectiveFrom, effectiveTo], map: "idx_rate_policies_active")
 
   @@map("rate_policies")
@@ -265,4 +266,27 @@ model KycDocument {
 
   @@index([userId, type], map: "idx_kyc_documents_user_type")
   @@map("kyc_documents")
+}
+// -------------------------------------------------------------
+// MÓDULO 5 (rates & simulator): COTIZACIONES DEL SIMULADOR
+// -------------------------------------------------------------
+model LoanQuote {
+  id                  String           @id @default(uuid()) @db.Uuid
+  ratePolicyId        String           @map("rate_policy_id") @db.Uuid
+  requestedAmountCop  Decimal          @map("requested_amount_cop") @db.Decimal(14, 2)
+  termCount           Int              @map("term_count")
+  frequency           PaymentFrequency
+  effectiveAnnualRate Decimal          @map("effective_annual_rate") @db.Decimal(6, 4)
+  periodicRate        Decimal          @map("periodic_rate") @db.Decimal(8, 6)
+  installmentAmount   Decimal          @map("installment_amount") @db.Decimal(14, 2)
+  totalInterestCop    Decimal          @map("total_interest_cop") @db.Decimal(14, 2)
+  totalPayableCop     Decimal          @map("total_payable_cop") @db.Decimal(14, 2)
+  scheduleSnapshot    Json             @map("schedule_snapshot")
+  expiresAt           DateTime         @map("expires_at") @db.Timestamptz
+  createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz
+
+  ratePolicy          RatePolicy       @relation(fields: [ratePolicyId], references: [id])
+
+  @@index([expiresAt], map: "idx_loan_quotes_expires_at")
+  @@map("loan_quotes")
 }
