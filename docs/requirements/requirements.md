@@ -5,7 +5,7 @@
 > **Fecha:** 2026-12-01  
 > **Fuente Histórica Principal:** [`documentaci_n_t_cnica_y_especificaci_n_de_requisitos_prestaya_old.md`](./documentaci_n_t_cnica_y_especificaci_n_de_requisitos_prestaya_old.md) (`DOC-PRESTAYA-01`, `1.1.0-RC`, 27/11/2026)  
 > **Jurisdicción y Moneda:** República de Colombia | Pesos Colombianos (`COP`) | Zona horaria `America/Bogota` (`UTC-5`)
-
+    
 ---
 
 ## 1. Resultado de la Auditoría Documental

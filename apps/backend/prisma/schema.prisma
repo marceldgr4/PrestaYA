@@ -67,6 +67,18 @@ enum DocumentReviewStatus{
   APROVADO
   RECHAZADO
 }
+
+//modulo 6: aplicacion
+enum ApplicationStatus {
+  RADICADA
+  EN_REVISION
+  REQUIERE_INFORMACION
+  APROBADA
+  RECHAZADA
+  LISTA_PARA_DESEMBOLSO
+  DESEMBOLSADA
+  EXPIRADA
+}
 // -------------------------------------------------------------
 // MÓDULO 2 (auth): SESIONES Y CÓDIGOS OTP
 // -------------------------------------------------------------
@@ -101,6 +113,7 @@ model OtpCode {
   @@index([userId, purpose], map: "idx_otp_codes_user_purpose")
   @@map("otp_codes")
 }
+
 model User {
   id                   String        @id @default(uuid()) @db.Uuid
   email                String        @unique @db.VarChar(255)
@@ -123,6 +136,8 @@ model User {
   payoutDestinations PayoutDestination[]
   consents           Consent[]
   kycDocuments        KycDocument[]
+  loanApplications   LoanApplication[]
+  decidedApplications LoanApplication[] @relation("DecidedApplications")
 
   @@map("users")
 }
@@ -222,6 +237,7 @@ model PayoutDestination {
   createdAt                  DateTime              @default(now()) @map("created_at") @db.Timestamptz
 
   user                       User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
+  loanApplications           LoanApplication[]
 
   @@index([userId], map: "idx_payout_destinations_user_id")
   @@map("payout_destinations")
@@ -286,7 +302,51 @@ model LoanQuote {
   createdAt           DateTime         @default(now()) @map("created_at") @db.Timestamptz
 
   ratePolicy          RatePolicy       @relation(fields: [ratePolicyId], references: [id])
+  loanApplications    LoanApplication[]
 
   @@index([expiresAt], map: "idx_loan_quotes_expires_at")
   @@map("loan_quotes")
+}
+
+// -------------------------------------------------------------
+// MÓDULO 6 (applications): SOLICITUDES DE CRÉDITO Y EVENTOS
+// -------------------------------------------------------------
+model LoanApplication {
+  id                     String             @id @default(uuid()) @db.Uuid
+  userId                 String             @map("user_id") @db.Uuid
+  quoteId                String             @unique @map("quote_id") @db.Uuid
+  payoutDestinationId    String             @map("payout_destination_id") @db.Uuid
+  idempotencyKey         String             @unique @map("idempotency_key") @db.VarChar(100)
+  requestedAmountCop     Decimal            @map("requested_amount_cop") @db.Decimal(14, 2)
+  requiresPriorityReview Boolean            @default(false) @map("requires_priority_review")
+  status                 ApplicationStatus  @default(RADICADA)
+  decisionReason         String?            @map("decision_reason") @db.Text
+  decidedBy              String?            @map("decided_by") @db.Uuid
+  decidedAt              DateTime?          @map("decided_at") @db.Timestamptz
+  createdAt              DateTime           @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt              DateTime           @updatedAt @map("updated_at") @db.Timestamptz
+
+  user                   User               @relation(fields: [userId], references: [id])
+  quote                  LoanQuote          @relation(fields: [quoteId], references: [id])
+  payoutDestination      PayoutDestination  @relation(fields: [payoutDestinationId], references: [id])
+  decidedByUser          User?              @relation("DecidedApplications", fields: [decidedBy], references: [id])
+  events                 ApplicationEvent[]
+
+  @@index([userId, status], map: "idx_loan_applications_user_status")
+  @@map("loan_applications")
+}
+
+model ApplicationEvent {
+  id            String            @id @default(uuid()) @db.Uuid
+  applicationId String            @map("application_id") @db.Uuid
+  actorId       String            @map("actor_id") @db.Uuid
+  fromStatus    ApplicationStatus? @map("from_status")
+  toStatus      ApplicationStatus @map("to_status")
+  comment       String?           @db.Text
+  createdAt     DateTime          @default(now()) @map("created_at") @db.Timestamptz
+
+  application   LoanApplication   @relation(fields: [applicationId], references: [id], onDelete: Cascade)
+
+  @@index([applicationId], map: "idx_application_events_app_id")
+  @@map("application_events")
 }
