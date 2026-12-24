@@ -82,7 +82,7 @@
 - [x] Configuración Swagger/OpenAPI en `/api/v1/docs`.
 - [x] `prisma/seed.ts` seguro (sin tasas de producción activas por defecto ni hashes ficticios) y script `"prisma": { "seed": ... }`.
 - [x] Primera migración versionada (`prisma migrate dev --name init_phase_1`) con restricciones SQL `CHECK`.
-- [x] Pruebas unitarias e integración del módulo (`Health`, `AuditService`).
+- [] Pruebas unitarias e integración del módulo (`Health`, `AuditService`).
 
 ### Módulo 2: `auth` *(Prioridad P0 — `RF-001`, `RNF-05`)*
 - [x] Registro de usuario (`USUARIO`, `ADMINISTRADOR`, `EMPLEADO`, `FINANCIERO`) con hash `Argon2id` o `bcrypt` (`cost >= 12`), sin permitir envío de `role` desde el cliente.
@@ -92,7 +92,7 @@
 - [x] MFA obligatorio (TOTP) para cuentas `ADMINISTRADOR`.
 - [x] Guards y decoradores: `JwtAuthGuard`, `RolesGuard`, `OwnershipGuard` (anti-IDOR), `MfaGuard`.
 - [x] Rate limiting específico en endpoints sensibles (`/login`, `/otp`, `/forgot-password`).
-- [x] Pruebas de seguridad negativas (escalamiento de privilegios, token expirado/revocado, acceso sin MFA).
+- [] Pruebas de seguridad negativas (escalamiento de privilegios, token expirado/revocado, acceso sin MFA).
 
 ### Módulo 3: `users` & `consents` *(Prioridad P0 — `RF-002`, `RF-004`, `RF-005`)*
 - [x] Utilidad criptográfica PII (`AES-256-GCM` para cifrado en reposo + `HMAC-SHA256` para unicidad).
@@ -100,7 +100,7 @@
 - [x] Gestión de destinos de desembolso (`payout_destinations`: cuenta bancaria, llave, Nequi, Daviplata) con validación de titularidad.
 - [x] Gestión de consentimientos legales versionados (`consents`: privacidad, tratamiento Ley 1581/2012, términos) con registro de IP, timestamp y user-agent.
 - [x] Validación de completitud KYC + consentimientos como precondición de solicitudes.
-- [x] Pruebas unitarias e integración (unicidad de documento por hash, bloqueo por consentimiento faltante).
+- [] Pruebas unitarias e integración (unicidad de documento por hash, bloqueo por consentimiento faltante).
 
 ### Módulo 4: `documents` *(Prioridad P0 — `RF-003`, `RN-10`)*
 - [x] Adaptador S3 privado (`S3StorageAdapter`) compatible con MinIO local y Cloudflare R2 / AWS S3.
@@ -108,15 +108,15 @@
 - [x] Integración de escaneo antimalware (puerto `AntivirusScanner` + worker/adaptador).
 - [x] Carga de soportes KYC (`ID_FRONT`, `ID_BACK`, `UTILITY_BILL`) y flujo de revisión administrativa (`APPROVED`/`REJECTED`).
 - [x] Generación de URLs prefirmadas temporales (`5–15 min`) con auditoría obligatoria por cada descarga admin.
-- [x] Pruebas de seguridad (rechazo de ejecutables disfrazados, anti-IDOR en descarga).
+- [] Pruebas de seguridad (rechazo de ejecutables disfrazados, anti-IDOR en descarga).
 
 ### Módulo 5: `rates` & `simulator` *(Prioridad P0 — `RF-006`, `RF-007`, `RN-03`, `RN-04`, `RN-09`)*
-- [ ] Modelo `LoanQuote` (`loan_quotes`) en Prisma y migración con `CHECK` de tasas y montos.
-- [ ] `LegalRatePolicy` en dominio: conversión de tasas y bloqueo estricto si `effectiveAnnualRate > legalUsuryCapEa`.
-- [ ] Motor de cálculo financiero con `Decimal.js` (cero `float`/`number` en operaciones monetarias) y regla de redondeo `COP` aprobada.
-- [ ] Endpoints de administración versionada de políticas de tasa (`isEnabledForProduction` validado).
-- [ ] Endpoint `POST /api/v1/simulator` generando cotización `loan_quotes` temporal con `schedule_snapshot`.
-- [ ] Pruebas unitarias (`>= 85%` cobertura) cubriendo tasas límite, redondeos y bloqueo de tasas ilustrativas ilegales.
+- [x] Modelo `LoanQuote` (`loan_quotes`) en Prisma y migración con `CHECK` de tasas y montos.
+- [x] `LegalRatePolicy` en dominio: conversión de tasas y bloqueo estricto si `effectiveAnnualRate > legalUsuryCapEa`.
+- [x] Motor de cálculo financiero con `Decimal.js` (cero `float`/`number` en operaciones monetarias) y regla de redondeo `COP` aprobada.
+- [x] Endpoints de administración versionada de políticas de tasa (`isEnabledForProduction` validado).
+- [x] Endpoint `POST /api/v1/simulator` generando cotización `loan_quotes` temporal con `schedule_snapshot`.
+- [] Pruebas unitarias (`>= 85%` cobertura) cubriendo tasas límite, redondeos y bloqueo de tasas ilustrativas ilegales.
 
 ### Módulo 6: `applications` *(Prioridad P1 — `RF-008`, `RF-009`, `RF-010`, `RF-011`)*
 - [ ] Modelos `LoanApplication` y `ApplicationEvent` en Prisma + migración.
