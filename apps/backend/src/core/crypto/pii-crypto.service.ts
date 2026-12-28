@@ -10,7 +10,7 @@ export class PiiCryptoService {
   constructor(configService: ConfigService) {
     const rawKey = configService.getOrThrow<string>('PII_ENCRYPTION_KEY');
     this.encryptionKey = Buffer.from(rawKey, 'hex');
-    this.hmacSecret = configService.getOrThrow<string>('PII_HMAC_SECRET');
+    this.hmacSecret = configService.getOrThrow<string>('PII_HASH_PEPPER');
   }
   encrypt(plainText: string): string {
     const iv = randomBytes(12);

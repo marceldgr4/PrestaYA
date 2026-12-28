@@ -332,6 +332,8 @@ model LoanApplication {
   decidedByUser          User?              @relation("DecidedApplications", fields: [decidedBy], references: [id])
   events                 ApplicationEvent[]
 
+  contract               LoanContract?
+
   @@index([userId, status], map: "idx_loan_applications_user_status")
   @@map("loan_applications")
 }
@@ -349,4 +351,36 @@ model ApplicationEvent {
 
   @@index([applicationId], map: "idx_application_events_app_id")
   @@map("application_events")
+}
+
+// -------------------------------------------------------------
+// MÓDULO 7 (contracts): CONTRATOS ELECTRÓNICOS Y PAGARÉ
+// -------------------------------------------------------------
+enum ContractStatus {
+  PENDIENTE_ACEPTACION
+  ACEPTADO
+  EXPIRADO
+  CANCELADO
+}
+
+model LoanContract {
+  id                 String          @id @default(uuid()) @db.Uuid
+  applicationId      String          @unique @map("application_id") @db.Uuid
+  contractNumber     String          @unique @map("contract_number") @db.VarChar(40)
+  templateVersion    String          @map("template_version") @db.VarChar(20)
+  storageKey         String          @unique @map("storage_key") @db.Text
+  contractHashSha256 String          @map("contract_hash_sha256") @db.VarChar(64)
+  termsSnapshot      Json            @map("terms_snapshot")
+  status             ContractStatus  @default(PENDIENTE_ACEPTACION)
+  acceptedAt         DateTime?       @map("accepted_at") @db.Timestamptz
+  acceptedIp         String?         @map("accepted_ip") @db.VarChar(45)
+  acceptedUserAgent  String?         @map("accepted_user_agent") @db.Text
+  expiresAt          DateTime        @map("expires_at") @db.Timestamptz
+  createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime        @updatedAt @map("updated_at") @db.Timestamptz
+
+  application        LoanApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+
+  @@index([status, expiresAt], map: "idx_loan_contracts_status_expires")
+  @@map("loan_contracts")
 }

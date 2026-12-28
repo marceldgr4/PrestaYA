@@ -20,7 +20,7 @@
 | **Módulo 3: `users` & `consents`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 4: `documents`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ✅ Completado | 100% |
-| **Módulo 6: `applications`** | Backend | **P1** | ⏳ Pendiente | 0% |
+| **Módulo 6: `applications`** | Backend | **P1** | ✅ Completado | 100% |
 | **Módulo 7: `contracts`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 8: `loans` & `disbursements`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 9: `payments`** | Backend | **P1** | ⏳ Pendiente | 0% |
@@ -119,16 +119,18 @@
 - [] Pruebas unitarias (`>= 85%` cobertura) cubriendo tasas límite, redondeos y bloqueo de tasas ilustrativas ilegales.
 
 ### Módulo 6: `applications` *(Prioridad P1 — `RF-008`, `RF-009`, `RF-010`, `RF-011`)*
-- [ ] Modelos `LoanApplication` y `ApplicationEvent` en Prisma + migración.
-- [ ] `IdempotencyInterceptor` / restricción única `idempotency_key` en radicación.
-- [ ] Radicación de solicitud validando KYC, documentos, destino, consentimientos y vigencia de `quote_id`.
-- [ ] Regla de umbral `> COP $500.000` (`requiresPriorityReview` + mensaje explícito `RN-02`).
-- [ ] Bandeja administrativa con filtros combinables, búsqueda indexada y paginación *server-side*.
-- [ ] Decisión administrativa (`APROBADA`, `RECHAZADA`, `REQUIERE_INFORMACION`) con motivo obligatorio y registro en `application_events` + `audit_logs` + `outbox_events`.
-- [ ] Flujo de subsanación por el usuario cuando está en `REQUIERE_INFORMACION`.
-- [ ] Pruebas de integración (idempotencia, máquina de estados, imposibilidad de autoaprobación).
+> **Guía de implementación paso a paso:** [`module-6-applications-guide.md`](./module-6-applications-guide.md)
+- [x] Modelos `LoanApplication` y `ApplicationEvent` en Prisma + migración.
+- [x] `IdempotencyInterceptor` / restricción única `idempotency_key` en radicación.
+- [x] Radicación de solicitud validando KYC, documentos, destino, consentimientos y vigencia de `quote_id`.
+- [x] Regla de umbral `> COP $500.000` (`requiresPriorityReview` + mensaje explícito `RN-02`).
+- [x] Bandeja administrativa con filtros combinables, búsqueda indexada y paginación *server-side*.
+- [x] Decisión administrativa (`APROBADA`, `RECHAZADA`, `REQUIERE_INFORMACION`) con motivo obligatorio y registro en `application_events` + `audit_logs` + `outbox_events`.
+- [x] Flujo de subsanación por el usuario cuando está en `REQUIERE_INFORMACION`.
+- [x] Pruebas de integración (idempotencia, máquina de estados, imposibilidad de autoaprobación).
 
 ### Módulo 7: `contracts` *(Prioridad P1 — `RF-012`, `RN-06`)*
+> **Guía de implementación paso a paso:** [`module-7-contracts-guide.md`](./module-7-contracts-guide.md)
 - [ ] Modelo `LoanContract` (`loan_contracts`) en Prisma + migración.
 - [ ] Congelamiento de oferta al aprobar solicitud y generación de PDF contractual/pagaré con plantilla aprobada.
 - [ ] Cálculo de huella criptográfica `SHA-256` del PDF y almacenamiento en S3 privado.
