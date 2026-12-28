@@ -1,6 +1,6 @@
 import type { UserRole } from '@prisma/client';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
-import { JwtService } from '@nestjs/jwt';
+import { JwtService, type JwtSignOptions } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import { PrismaService } from '../../../core/prisma/prisma.service';
 import { createHash, randomBytes } from 'node:crypto';
@@ -32,9 +32,13 @@ export class TokenService {
       role: params.role,
       mfaVerified: params.mfaVerified,
     };
+    const expiresIn = this.configService.get<JwtSignOptions['expiresIn']>(
+      'JWT_ACCESS_EXPIRES_IN',
+      '15m',
+    );
     const accessToken = await this.jwtService.signAsync(payload, {
-      secret: this.configService.getOrThrow<string>('JWT_SECRET_SECRET_KEY'),
-      expiresIn: '10m',
+      secret: this.configService.getOrThrow<string>('JWT_ACCESS_SECRET'),
+      expiresIn,
     });
     const refreshToken = randomBytes(48).toString('hex');
     const refreshTokenHash = this.hashToken(refreshToken);
@@ -71,7 +75,7 @@ export class TokenService {
     const tokens = await this.issueTokens({
       userId: session.userId,
       role: session.user.role,
-      mfaVerified: session.user.mfaEnabled,
+      mfaVerified: !session.user.mfaEnabled,
       ipAddress: params.ipAddress,
       userAgent: params.userAgent,
     });
@@ -79,7 +83,7 @@ export class TokenService {
   }
   async revokeSession(refreshToken: string): Promise<void> {
     const hash = this.hashToken(refreshToken);
-    await this.prisma.userSession.update({
+    await this.prisma.userSession.updateMany({
       where: { refreshTokenHash: hash, revokedAt: null },
       data: { revokedAt: new Date() },
     });

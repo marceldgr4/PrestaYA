@@ -1,5 +1,6 @@
 import {
   BadRequestException,
+  ConflictException,
   ForbiddenException,
   Injectable,
   NotFoundException,
@@ -36,6 +37,9 @@ export class ApplicationsService {
       where: { idempotencyKey },
     });
     if (existingIdempotency) {
+      if (existingIdempotency.userId !== userId) {
+        throw new ConflictException('Idempotency-Key ya utilizada por otro usuario');
+      }
       return existingIdempotency;
     }
 
@@ -100,7 +104,19 @@ export class ApplicationsService {
   async listMyApplications(userId: string) {
     return this.prisma.loanApplication.findMany({
       where: { userId },
-      include: { quote: true, payoutDestination: true },
+      include: {
+        quote: true,
+        payoutDestination: {
+          select: {
+            id: true,
+            type: true,
+            bankName: true,
+            accountIdentifierMasked: true,
+            holderName: true,
+            isDefault: true,
+          },
+        },
+      },
       orderBy: { createdAt: 'desc' },
     });
   }
@@ -108,7 +124,30 @@ export class ApplicationsService {
   async listAdminInbox(status?: ApplicationStatus) {
     return this.prisma.loanApplication.findMany({
       where: status ? { status } : undefined,
-      include: { user: { include: { profile: true } }, quote: true },
+      include: {
+        user: {
+          select: {
+            id: true,
+            email: true,
+            phone: true,
+            role: true,
+            accountStatus: true,
+            profile: {
+              select: {
+                id: true,
+                firstName: true,
+                lastName: true,
+                documentType: true,
+                documentMasked: true,
+                city: true,
+                department: true,
+                kycVerifiedAt: true,
+              },
+            },
+          },
+        },
+        quote: true,
+      },
       orderBy: { createdAt: 'desc' },
     });
   }

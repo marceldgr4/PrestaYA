@@ -89,6 +89,10 @@ export class AuthService {
     if (!user) {
       throw new UnauthorizedException('credenciales invalidas');
     }
+    const validPassword = await this.passwordService.verify(user.passwordHash, dto.password);
+    if (!validPassword) {
+      throw new UnauthorizedException('credenciales invalidas');
+    }
     if (user.accountStatus !== AccountStatus.ACTIVO) {
       throw new UnauthorizedException('la cuenta no esta activa');
     }
@@ -98,6 +102,15 @@ export class AuthService {
       mfaVerified: !user.mfaEnabled,
       ipAddress: meta.ipAddress,
       userAgent: meta.userAgent,
+    });
+    await this.auditService.logAction({
+      actorId: user.id,
+      actorRole: user.role,
+      action: 'AUTH_LOGIN',
+      entityType: 'User',
+      entityId: user.id,
+      ipAddress: meta.ipAddress,
+      correlationId: meta.correlationId,
     });
     return tokens;
   }

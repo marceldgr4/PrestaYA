@@ -7,6 +7,12 @@ import { PrismaModule } from './core/prisma/prisma.module';
 import { AuditModule } from './core/audit/audit.module';
 import { HealthModule } from './core/health/health.module';
 import { CorrelationIdMiddleware } from './common/middleware/correlation-id.middleware';
+import { AuthModule } from './modules/auth/auth.module';
+import { UsersModule } from './modules/users/users.module';
+import { DocumentModule } from './modules/documents/document.module';
+import { RatesSimulatorModule } from './modules/simulator/rates-simulator.module';
+import { ApplicationsModule } from './modules/applications/applications.module';
+import { ContractsModule } from './modules/contracts/contracts.module';
 
 @Module({
   imports: [
@@ -24,6 +30,12 @@ import { CorrelationIdMiddleware } from './common/middleware/correlation-id.midd
     PrismaModule,
     AuditModule,
     HealthModule,
+    AuthModule,
+    UsersModule,
+    DocumentModule,
+    RatesSimulatorModule,
+    ApplicationsModule,
+    ContractsModule,
   ],
   providers: [
     {

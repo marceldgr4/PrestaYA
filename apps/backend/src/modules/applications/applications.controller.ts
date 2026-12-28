@@ -1,4 +1,5 @@
 import {
+  BadRequestException,
   Body,
   Controller,
   Get,
@@ -38,11 +39,14 @@ export class ApplicationsController {
   create(
     @CurrentUser() user: JwtPayload,
     @Body() dto: CreateApplicationDto,
-    @Headers('idempotency-key') idempotencyKey = 'default-key',
+    @Headers('idempotency-key') idempotencyKey: string | undefined,
     @Ip() ipAddress: string,
     @Headers('x-correlation-id') correlationId = 'unknown',
   ) {
-    return this.applicationsService.createApplication(user.sub, dto, idempotencyKey, {
+    if (!idempotencyKey?.trim()) {
+      throw new BadRequestException('El encabezado Idempotency-Key es obligatorio');
+    }
+    return this.applicationsService.createApplication(user.sub, dto, idempotencyKey.trim(), {
       ipAddress,
       correlationId,
     });

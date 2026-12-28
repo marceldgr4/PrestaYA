@@ -9,11 +9,11 @@ export class S3StorageAdapter {
   private readonly bucket: string;
 
   constructor(configService: ConfigService) {
-    this.bucket = configService.getOrThrow<string>('S3_BUCKET');
+    this.bucket = configService.getOrThrow<string>('S3_BUCKET_PRIVATE');
     this.client = new S3Client({
       region: configService.get<string>('S3_REGION') ?? 'us-east-1',
       endpoint: configService.get<string>('S3_ENDPOINT'),
-      forcePathStyle: true,
+      forcePathStyle: configService.get<boolean>('S3_FORCE_PATH_STYLE', true),
       credentials: {
         accessKeyId: configService.getOrThrow<string>('S3_ACCESS_KEY'),
         secretAccessKey: configService.getOrThrow<string>('S3_SECRET_KEY'),
