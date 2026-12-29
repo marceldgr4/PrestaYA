@@ -13,6 +13,7 @@ import { DocumentModule } from './modules/documents/document.module';
 import { RatesSimulatorModule } from './modules/simulator/rates-simulator.module';
 import { ApplicationsModule } from './modules/applications/applications.module';
 import { ContractsModule } from './modules/contracts/contracts.module';
+import { LoansModule } from './modules/loans/loans.module';
 
 @Module({
   imports: [
@@ -36,6 +37,7 @@ import { ContractsModule } from './modules/contracts/contracts.module';
     RatesSimulatorModule,
     ApplicationsModule,
     ContractsModule,
+    LoansModule,
   ],
   providers: [
     {

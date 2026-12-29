@@ -114,6 +114,8 @@ export enum InstallmentStatus {
   PAGADA_PARCIAL = 'PAGADA_PARCIAL',
   PAGADA = 'PAGADA',
   VENCIDA = 'VENCIDA',
+  PROXIMO_A_VENCER = 'PROXIMO_A_VENCER',
+  EN_MORA = 'EN_MORA',
 }
 
 /** Estado de comprobante de pago reportado por el prestatario (RN-07) */

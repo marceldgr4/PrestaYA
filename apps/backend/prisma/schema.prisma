@@ -79,6 +79,22 @@ enum ApplicationStatus {
   DESEMBOLSADA
   EXPIRADA
 }
+//modulo 8
+enum LoanStatus {
+  ACTIVO
+  EN_MORA
+  PAGADO
+}
+
+enum InstallmentStatus {
+  PENDIENTE
+  PROXIMO_A_VENCER
+  PAGADA_PARCIAL
+  PAGADA
+  EN_MORA
+}
+
+
 // -------------------------------------------------------------
 // MÓDULO 2 (auth): SESIONES Y CÓDIGOS OTP
 // -------------------------------------------------------------
@@ -138,6 +154,7 @@ model User {
   kycDocuments        KycDocument[]
   loanApplications   LoanApplication[]
   decidedApplications LoanApplication[] @relation("DecidedApplications")
+  loans              Loan[]
 
   @@map("users")
 }
@@ -238,6 +255,7 @@ model PayoutDestination {
 
   user                       User                  @relation(fields: [userId], references: [id], onDelete: Cascade)
   loanApplications           LoanApplication[]
+  disbursements              Disbursement[]
 
   @@index([userId], map: "idx_payout_destinations_user_id")
   @@map("payout_destinations")
@@ -333,6 +351,8 @@ model LoanApplication {
   events                 ApplicationEvent[]
 
   contract               LoanContract?
+  disbursement           Disbursement?
+  loan                   Loan?
 
   @@index([userId, status], map: "idx_loan_applications_user_status")
   @@map("loan_applications")
@@ -383,4 +403,75 @@ model LoanContract {
 
   @@index([status, expiresAt], map: "idx_loan_contracts_status_expires")
   @@map("loan_contracts")
+}
+
+// -------------------------------------------------------------
+// MÓDULO 8 (loans & disbursements): DESEMBOLSOS, PRÉSTAMOS Y CUOTAS
+//
+model Disbursement {
+  id                  String            @id @default(uuid()) @db.Uuid
+  applicationId       String            @unique @map("application_id") @db.Uuid
+  payoutDestinationId String            @map("payout_destination_id") @db.Uuid
+  recordedById        String            @map("recorded_by_id") @db.Uuid
+  idempotencyKey      String            @unique @map("idempotency_key") @db.VarChar(100)
+  bankReference       String            @unique @map("bank_reference") @db.VarChar(100)
+  amountCop           Decimal           @map("amount_cop") @db.Decimal(14, 2)
+  receiptStorageKey   String?           @map("receipt_storage_key") @db.Text
+  disbursedAt         DateTime          @map("disbursed_at") @db.Timestamptz
+  createdAt           DateTime          @default(now()) @map("created_at") @db.Timestamptz
+
+  application         LoanApplication   @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  payoutDestination   PayoutDestination @relation(fields: [payoutDestinationId], references: [id], onDelete: Restrict)
+  loan                Loan?
+
+  @@map("disbursements")
+}
+
+model Loan {
+  id                    String        @id @default(uuid()) @db.Uuid
+  loanNumber            String        @unique @map("loan_number") @db.VarChar(40)
+  userId                String        @map("user_id") @db.Uuid
+  applicationId         String        @unique @map("application_id") @db.Uuid
+  disbursementId        String        @unique @map("disbursement_id") @db.Uuid
+  principalCop          Decimal       @map("principal_cop") @db.Decimal(14, 2)
+  outstandingBalanceCop Decimal       @map("outstanding_balance_cop") @db.Decimal(14, 2)
+  effectiveAnnualRate   Decimal       @map("effective_annual_rate") @db.Decimal(10, 6)
+  frequency             PaymentFrequency
+  termCount             Int           @map("term_count")
+  graceDays             Int           @default(0) @map("grace_days")
+  status                LoanStatus    @default(ACTIVO)
+  disbursedAt           DateTime      @map("disbursed_at") @db.Timestamptz
+  paidOffAt             DateTime?     @map("paid_off_at") @db.Timestamptz
+  createdAt             DateTime      @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt             DateTime      @updatedAt @map("updated_at") @db.Timestamptz
+
+  user                  User          @relation(fields: [userId], references: [id], onDelete: Restrict)
+  application           LoanApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
+  disbursement          Disbursement  @relation(fields: [disbursementId], references: [id], onDelete: Restrict)
+  installments          Installment[]
+
+  @@index([userId, status], map: "idx_loans_user_status")
+  @@map("loans")
+}
+
+model Installment {
+  id                 String            @id @default(uuid()) @db.Uuid
+  loanId             String            @map("loan_id") @db.Uuid
+  installmentNumber  Int               @map("installment_number")
+  dueDate            DateTime          @map("due_date") @db.Date
+  principalCop       Decimal           @map("principal_cop") @db.Decimal(14, 2)
+  interestCop        Decimal           @map("interest_cop") @db.Decimal(14, 2)
+  lateFeeCop         Decimal           @default(0) @map("late_fee_cop") @db.Decimal(14, 2)
+  totalCop           Decimal           @map("total_cop") @db.Decimal(14, 2)
+  paidAmountCop      Decimal           @default(0) @map("paid_amount_cop") @db.Decimal(14, 2)
+  status             InstallmentStatus @default(PENDIENTE)
+  paidAt             DateTime?         @map("paid_at") @db.Timestamptz
+  createdAt          DateTime          @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz
+
+  loan               Loan              @relation(fields: [loanId], references: [id], onDelete: Cascade)
+
+  @@unique([loanId, installmentNumber], map: "uq_installment_loan_number")
+  @@index([status, dueDate], map: "idx_installments_status_due_date")
+  @@map("installments")
 }
