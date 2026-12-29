@@ -21,8 +21,8 @@
 | **Módulo 4: `documents`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 5: `rates` & `simulator`** | Backend | **P0** | ✅ Completado | 100% |
 | **Módulo 6: `applications`** | Backend | **P1** | ✅ Completado | 100% |
-| **Módulo 7: `contracts`** | Backend | **P1** | ⏳ Pendiente | 0% |
-| **Módulo 8: `loans` & `disbursements`** | Backend | **P1** | ⏳ Pendiente | 0% |
+| **Módulo 7: `contracts`** | Backend | **P1** | ✅ Completado | 100% |
+| **Módulo 8: `loans` & `disbursements`** | Backend | **P1** | ✅ Completado | 100% |
 | **Módulo 9: `payments`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 10: `notifications` & `scheduler`** | Backend Worker | **P2** | ⏳ Pendiente | 0% |
 | **Módulo 11: `reporting` & `support`** | Backend | **P2** | ⏳ Pendiente | 0% |
@@ -131,20 +131,21 @@
 
 ### Módulo 7: `contracts` *(Prioridad P1 — `RF-012`, `RN-06`)*
 > **Guía de implementación paso a paso:** [`module-7-contracts-guide.md`](./module-7-contracts-guide.md)
-- [ ] Modelo `LoanContract` (`loan_contracts`) en Prisma + migración.
-- [ ] Congelamiento de oferta al aprobar solicitud y generación de PDF contractual/pagaré con plantilla aprobada.
-- [ ] Cálculo de huella criptográfica `SHA-256` del PDF y almacenamiento en S3 privado.
-- [ ] Endpoint de revisión y aceptación electrónica verificable (OTP/contraseña, IP, timestamp) -> transición a `LISTA_PARA_DESEMBOLSO`.
-- [ ] Job/regla de expiración automática de ofertas no aceptadas a tiempo (`EXPIRADA`).
-- [ ] Pruebas de integración (integridad hash, bloqueo de desembolso sin contrato aceptado).
+- [x] Modelo `LoanContract` (`loan_contracts`) en Prisma + migración.
+- [x] Congelamiento de oferta al aprobar solicitud y generación de PDF contractual/pagaré con plantilla aprobada.
+- [x] Cálculo de huella criptográfica `SHA-256` del PDF y almacenamiento en S3 privado.
+- [x] Endpoint de revisión y aceptación electrónica verificable (OTP/contraseña, IP, timestamp) -> transición a `LISTA_PARA_DESEMBOLSO`.
+- [x] Job/regla de expiración automática de ofertas no aceptadas a tiempo (`EXPIRADA`).
+- [x] Pruebas de integración (integridad hash, bloqueo de desembolso sin contrato aceptado).
 
 ### Módulo 8: `loans` & `disbursements` *(Prioridad P1 — `RF-013`, `RF-014`, `RF-017`, `RN-05`, `RN-06`)*
-- [ ] Modelos `Loan`, `Disbursement` e `Installment` en Prisma + migración.
-- [ ] Endpoint admin de registro de desembolso efectivo (`Idempotency-Key` + comprobante S3 + referencia bancaria).
-- [ ] Transacción ACID atómica: crea `disbursements` + `loans` (`ACTIVO`) + `installments` definitivas + actualiza solicitud a `DESEMBOLSADA` + `audit_logs` + `outbox_events`.
-- [ ] Endpoints de consulta de préstamos, saldos y cuotas (usuario: solo propios; admin: paginados).
-- [ ] Job diario (`00:05 America/Bogota`) para actualizar `PROXIMO_A_VENCER`, `EN_MORA` y mora legal sin anatocismo (`RN-05`).
-- [ ] Pruebas de integración y concurrencia (cero cuotas duplicadas ante reintentos).
+> **Guía de implementación paso a paso:** [`module-8-loans-disbursements-guide.md`](./module-8-loans-disbursements-guide.md)
+- [x] Modelos `Loan`, `Disbursement` e `Installment` en Prisma + migración.
+- [x] Endpoint admin de registro de desembolso efectivo (`Idempotency-Key` + comprobante S3 + referencia bancaria).
+- [x] Transacción ACID atómica: crea `disbursements` + `loans` (`ACTIVO`) + `installments` definitivas + actualiza solicitud a `DESEMBOLSADA` + `audit_logs` + `outbox_events`.
+- [x] Endpoints de consulta de préstamos, saldos y cuotas (usuario: solo propios; admin: paginados).
+- [x] Job diario (`00:05 America/Bogota`) para actualizar `PROXIMO_A_VENCER`, `EN_MORA` y mora legal sin anatocismo (`RN-05`).
+- [x] Pruebas de integración y concurrencia (cero cuotas duplicadas ante reintentos).
 
 ### Módulo 9: `payments` *(Prioridad P1 — `RF-015`, `RF-016`, `RN-07`)*
 - [ ] Modelos `PaymentSubmission`, `Payment` y `PaymentAllocation` en Prisma + migración.
