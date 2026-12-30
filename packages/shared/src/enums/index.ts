@@ -124,6 +124,7 @@ export enum PaymentSubmissionStatus {
   ACLARACION_SOLICITADA = 'ACLARACION_SOLICITADA',
   CONFIRMADO = 'CONFIRMADO',
   RECHAZADO = 'RECHAZADO',
+  APROBADO = 'APROBADO',
 }
 
 /** Canales de notificación soportados */

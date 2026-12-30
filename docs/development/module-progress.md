@@ -26,6 +26,7 @@
 | **Módulo 9: `payments`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Módulo 10: `notifications` & `scheduler`** | Backend Worker | **P2** | ⏳ Pendiente | 0% |
 | **Módulo 11: `reporting` & `support`** | Backend | **P2** | ⏳ Pendiente | 0% |
+| **Módulo 12: `user-history`** | Backend | **P1** | ⏳ Pendiente | 0% |
 | **Frontend Web (`apps/web`)** | Web (React+Vite) | **P1** | ⏳ Pendiente (carpeta vacía) | 0% |
 | **App Móvil (`apps/mobile`)** | Móvil (RN+Expo) | **P1–P2** | ⏳ Pendiente (no creada) | 0% |
 | **CI/CD y Hardening Productivo** | DevOps / QA | **P1** | ⏳ Pendiente | 0% |
@@ -148,6 +149,7 @@
 - [x] Pruebas de integración y concurrencia (cero cuotas duplicadas ante reintentos).
 
 ### Módulo 9: `payments` *(Prioridad P1 — `RF-015`, `RF-016`, `RN-07`)*
+> **Guía de implementación paso a paso:** [`module-9-payments-guide.md`](./module-9-payments-guide.md)
 - [ ] Modelos `PaymentSubmission`, `Payment` y `PaymentAllocation` en Prisma + migración.
 - [ ] Endpoint de reporte de pago con comprobante por el usuario (`EN_REVISION`; el saldo **no** cambia).
 - [ ] Bandeja administrativa de conciliación de pagos pendientes.
@@ -175,6 +177,16 @@
 - [ ] Gestión administrativa de usuarios (`ACTIVO`/`BLOQUEADO` con revocación inmediata de `Refresh Tokens`).
 - [ ] Canal PQR / Hábeas Data / disputas de pago con SLA y seguimiento.
 - [ ] Pruebas de consistencia de totales y control de acceso admin.
+
+### Módulo 12: `user-history` *(Prioridad P1 — `RF-022` ampliado)*
+- [ ] Endpoint propio del usuario `GET /api/v1/history/me` (solo su propio historial; control anti-IDOR estricto).
+- [ ] Endpoint administrativo `GET /api/v1/history/admin/users/:userId` protegido con `@AdminMfa()` y auditoría obligatoria en `audit_logs` por cada consulta.
+- [ ] Resumen de comportamiento calculado con `Decimal.js`:
+  - [ ] Total de solicitudes realizadas (desglosadas en `RADICADA`, `APROBADA`, `RECHAZADA`, `EXPIRADA`).
+  - [ ] Total desembolsado, cantidad de préstamos (activos, pagados, en mora) y saldo insoluto actual.
+  - [ ] Total pagado, cantidad de pagos puntuales vs. en mora y comprobantes rechazados.
+- [ ] Línea de tiempo unificada y cronológica (*timeline*) con fechas exactas de: solicitudes, cambios de estado, contratos aceptados, desembolsos, pagos reportados y pagos conciliados.
+- [ ] Pruebas de seguridad negativas (un usuario no puede consultar el historial de otro; un admin sin MFA recibe `403`).
 
 ---
 
