@@ -93,7 +93,19 @@ enum InstallmentStatus {
   PAGADA
   EN_MORA
 }
+//modulo 9
+enum PaymentSubmissionStatus {
+  EN_REVISION
+  APROBADO
+  RECHAZADO
+  ACLARACION_SOLICITADA
+}
 
+enum AllocationComponent {
+  LATE_FEE
+  INTEREST
+  PRINCIPAL
+}
 
 // -------------------------------------------------------------
 // MÓDULO 2 (auth): SESIONES Y CÓDIGOS OTP
@@ -155,6 +167,7 @@ model User {
   loanApplications   LoanApplication[]
   decidedApplications LoanApplication[] @relation("DecidedApplications")
   loans              Loan[]
+  paymentSubmissions PaymentSubmission[]
 
   @@map("users")
 }
@@ -449,6 +462,8 @@ model Loan {
   application           LoanApplication @relation(fields: [applicationId], references: [id], onDelete: Restrict)
   disbursement          Disbursement  @relation(fields: [disbursementId], references: [id], onDelete: Restrict)
   installments          Installment[]
+  paymentSubmissions    PaymentSubmission[]
+  payments              Payment[]
 
   @@index([userId, status], map: "idx_loans_user_status")
   @@map("loans")
@@ -470,8 +485,69 @@ model Installment {
   updatedAt          DateTime          @updatedAt @map("updated_at") @db.Timestamptz
 
   loan               Loan              @relation(fields: [loanId], references: [id], onDelete: Cascade)
+  allocations        PaymentAllocation[]
 
   @@unique([loanId, installmentNumber], map: "uq_installment_loan_number")
   @@index([status, dueDate], map: "idx_installments_status_due_date")
   @@map("installments")
+}
+// -------------------------------------------------------------
+// MÓDULO 9 (payments): REPORTES DE PAGO, CONCILIACIÓN Y RECIBOS
+// -------------------------------------------------------------
+model PaymentSubmission {
+  id                String                  @id @default(uuid()) @db.Uuid
+  loanId            String                  @map("loan_id") @db.Uuid
+  userId            String                  @map("user_id") @db.Uuid
+  reportedAmountCop Decimal                 @map("reported_amount_cop") @db.Decimal(14, 2)
+  bankReference     String                  @map("bank_reference") @db.VarChar(100)
+  receiptStorageKey String?                 @map("receipt_storage_key") @db.Text
+  paidDate          DateTime                @map("paid_date") @db.Date
+  status            PaymentSubmissionStatus @default(EN_REVISION)
+  reviewReason      String?                 @map("review_reason") @db.Text
+  reviewedById      String?                 @map("reviewed_by_id") @db.Uuid
+  reviewedAt        DateTime?               @map("reviewed_at") @db.Timestamptz
+  createdAt         DateTime                @default(now()) @map("created_at") @db.Timestamptz
+  updatedAt         DateTime                @updatedAt @map("updated_at") @db.Timestamptz
+
+  loan              Loan                    @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  user              User                    @relation(fields: [userId], references: [id], onDelete: Restrict)
+  payment           Payment?
+
+  @@index([status, createdAt], map: "idx_payment_submissions_status_created")
+  @@index([loanId, userId], map: "idx_payment_submissions_loan_user")
+  @@map("payment_submissions")
+}
+
+model Payment {
+  id             String              @id @default(uuid()) @db.Uuid
+  receiptNumber  String              @unique @map("receipt_number") @db.VarChar(40)
+  submissionId   String              @unique @map("submission_id") @db.Uuid
+  loanId         String              @map("loan_id") @db.Uuid
+  reconciledById String              @map("reconciled_by_id") @db.Uuid
+  idempotencyKey String              @unique @map("idempotency_key") @db.VarChar(100)
+  amountCop      Decimal             @map("amount_cop") @db.Decimal(14, 2)
+  reconciledAt   DateTime            @default(now()) @map("reconciled_at") @db.Timestamptz
+
+  submission     PaymentSubmission   @relation(fields: [submissionId], references: [id], onDelete: Restrict)
+  loan           Loan                @relation(fields: [loanId], references: [id], onDelete: Restrict)
+  allocations    PaymentAllocation[]
+
+  @@index([loanId, reconciledAt], map: "idx_payments_loan_reconciled")
+  @@map("payments")
+}
+
+model PaymentAllocation {
+  id            String              @id @default(uuid()) @db.Uuid
+  paymentId     String              @map("payment_id") @db.Uuid
+  installmentId String              @map("installment_id") @db.Uuid
+  component     AllocationComponent
+  amountCop     Decimal             @map("amount_cop") @db.Decimal(14, 2)
+  createdAt     DateTime            @default(now()) @map("created_at") @db.Timestamptz
+
+  payment       Payment             @relation(fields: [paymentId], references: [id], onDelete: Cascade)
+  installment   Installment         @relation(fields: [installmentId], references: [id], onDelete: Restrict)
+
+  @@index([paymentId], map: "idx_payment_allocations_payment")
+  @@index([installmentId], map: "idx_payment_allocations_installment")
+  @@map("payment_allocations")
 }
