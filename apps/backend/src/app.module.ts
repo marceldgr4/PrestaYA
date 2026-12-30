@@ -14,6 +14,7 @@ import { RatesSimulatorModule } from './modules/simulator/rates-simulator.module
 import { ApplicationsModule } from './modules/applications/applications.module';
 import { ContractsModule } from './modules/contracts/contracts.module';
 import { LoansModule } from './modules/loans/loans.module';
+import { PaymentsModule } from './modules/payments/payments.module';
 
 @Module({
   imports: [
@@ -38,6 +39,7 @@ import { LoansModule } from './modules/loans/loans.module';
     ApplicationsModule,
     ContractsModule,
     LoansModule,
+    PaymentsModule,
   ],
   providers: [
     {

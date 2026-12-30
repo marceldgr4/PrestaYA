@@ -23,7 +23,7 @@
 | **Módulo 6: `applications`** | Backend | **P1** | ✅ Completado | 100% |
 | **Módulo 7: `contracts`** | Backend | **P1** | ✅ Completado | 100% |
 | **Módulo 8: `loans` & `disbursements`** | Backend | **P1** | ✅ Completado | 100% |
-| **Módulo 9: `payments`** | Backend | **P1** | ⏳ Pendiente | 0% |
+| **Módulo 9: `payments`** | Backend | **P1** | ✅ Completado | 100% |
 | **Módulo 10: `notifications` & `scheduler`** | Backend Worker | **P2** | ⏳ Pendiente | 0% |
 | **Módulo 11: `reporting` & `support`** | Backend | **P2** | ⏳ Pendiente | 0% |
 | **Módulo 12: `user-history`** | Backend | **P1** | ⏳ Pendiente | 0% |
@@ -150,15 +150,15 @@
 
 ### Módulo 9: `payments` *(Prioridad P1 — `RF-015`, `RF-016`, `RN-07`)*
 > **Guía de implementación paso a paso:** [`module-9-payments-guide.md`](./module-9-payments-guide.md)
-- [ ] Modelos `PaymentSubmission`, `Payment` y `PaymentAllocation` en Prisma + migración.
-- [ ] Endpoint de reporte de pago con comprobante por el usuario (`EN_REVISION`; el saldo **no** cambia).
-- [ ] Bandeja administrativa de conciliación de pagos pendientes.
-- [ ] Conciliación atómica bajo transacción ACID + `SELECT ... FOR UPDATE` sobre `loans` + `Idempotency-Key`:
-  - [ ] Imputación por prelación aprobada (`payment_allocations`).
-  - [ ] Actualización de `installments` (`PAGADA_PARCIAL`/`PAGADA`) y saldo insoluto del préstamo (`PAGADO` si llega a `0.00`).
-  - [ ] Generación de número de recibo, PDF de recibo, `audit_logs` y `outbox_events`.
-- [ ] Flujo de rechazo o solicitud de aclaración (`RECHAZADO` / `ACLARACION_SOLICITADA`) con motivo.
-- [ ] Pruebas de concurrencia (dos administradores conciliando el mismo comprobante simultáneamente).
+- [x] Modelos `PaymentSubmission`, `Payment` y `PaymentAllocation` en Prisma + migración.
+- [x] Endpoint de reporte de pago con comprobante por el usuario (`EN_REVISION`; el saldo **no** cambia).
+- [x] Bandeja administrativa de conciliación de pagos pendientes.
+- [x] Conciliación atómica bajo transacción ACID + `SELECT ... FOR UPDATE` sobre `loans` + `Idempotency-Key`:
+  - [x] Imputación por prelación aprobada (`payment_allocations`).
+  - [x] Actualización de `installments` (`PAGADA_PARCIAL`/`PAGADA`) y saldo insoluto del préstamo (`PAGADO` si llega a `0.00`).
+  - [x] Generación de número de recibo, PDF de recibo, `audit_logs` y `outbox_events`.
+- [x] Flujo de rechazo o solicitud de aclaración (`RECHAZADO` / `ACLARACION_SOLICITADA`) con motivo.
+- [x] Pruebas de concurrencia (dos administradores conciliando el mismo comprobante simultáneamente).
 
 ### Módulo 10: `notifications` & `scheduler` *(Prioridad P2 — `RF-018`, `RF-019`)*
 - [ ] Modelos `OutboxEvent` y `Notification` en Prisma + migración.
